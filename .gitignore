@@ -1,0 +1,20 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw datasets & archives (exceed GitHub 100 MB limit)
+Dataset/
+Dataset.zip
+*.zip
+
+# Oversized model (>100 MB GitHub regular push limit; use Git LFS if needed)
+models/best_aerial_classifier.h5
+
+# Local Ultralytics / OS temp files
+.DS_Store
+Thumbs.db
+runs/
+mlruns/
