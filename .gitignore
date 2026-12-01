@@ -5,8 +5,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Raw datasets & archives (exceed GitHub 100 MB limit)
-Dataset/
+# Raw archives (>100 MB GitHub regular push limit)
 Dataset.zip
 *.zip
 
