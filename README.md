@@ -7,7 +7,7 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11%2B-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![YOLOv8](https://img.shields.io/badge/Ultralytics-YOLOv8-0052CC?style=for-the-badge)](https://docs.ultralytics.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](./app.py)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Live%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://aerial-object-classification-detection-tctbw8zktzrdq64tkhsm8r.streamlit.app/)
 [![MLflow](https://img.shields.io/badge/MLflow-8%20Tracked%20Runs-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)](https://mlflow.org/)
 [![Author](https://img.shields.io/badge/Author-Venkata%20Sai%20Ravish%20Punati-blueviolet?style=for-the-badge)](https://github.com/pvsairavish)
 
@@ -21,8 +21,9 @@
 
 ---
 
-### 🌐 **Interactive Airspace Web Application & Benchmarks**
-👉 **[Open Streamlit App (`app.py`)](./app.py)** · **[View Full Comparison Report (`comparison_report.md`)](./comparison_report.md)** · **[Explore Kaggle Notebook](./aerial-object-classification-detection.ipynb)** 👈
+### 🌐 **Live Interactive Web Application**
+👉 **[Launch SkyGuard AI on Streamlit Cloud](https://aerial-object-classification-detection-tctbw8zktzrdq64tkhsm8r.streamlit.app/)** 👈  
+*[View Comparison Report (`comparison_report.md`)](./comparison_report.md) · [Explore Kaggle Notebook](./aerial-object-classification-detection.ipynb)*
 
 </div>
 
@@ -229,7 +230,8 @@ Aerial Object Classification Detection/
 ├── app.py                                        # Bird & Drone themed Streamlit application
 ├── aerial-object-classification-detection.ipynb  # Executed EDA, Training, Grad-CAM, YOLOv8 & MLflow notebook
 ├── comparison_report.md                          # Quantitative & visual model comparison report
-├── requirements.txt                              # Streamlit & CV deployment dependencies
+├── requirements.txt                              # Python dependencies for Streamlit & CV deployment
+├── packages.txt                                  # Linux OS packages (libgl1, libglib2.0-0) for Streamlit Cloud
 ├── README.md                                     # Project documentation & architecture guide
 ├── .streamlit/
 │   └── config.toml                               # Native dark airspace theme configuration
@@ -274,7 +276,14 @@ pip install -r requirements.txt
 ```bash
 streamlit run app.py
 ```
-Open your browser at `http://localhost:8501`.
+Open your browser at `http://localhost:8501` — or open the deployed app directly at **[SkyGuard AI Live App](https://aerial-object-classification-detection-tctbw8zktzrdq64tkhsm8r.streamlit.app/)**.
+
+### 5. Why `packages.txt` Is Included (Streamlit Cloud Deployment)
+- **Why it was created:** When deploying on **Streamlit Community Cloud** (which runs inside a minimal Debian Linux container), `ultralytics` installs `opencv-python`. Without OS-level graphics libraries, `import cv2` fails with `ImportError: libGL.so.1: cannot open shared object file`.
+- **What it is used for:** Unlike `requirements.txt` (which installs **Python** packages via `pip`), [`packages.txt`](./packages.txt) instructs Streamlit Cloud's Linux builder to automatically run `apt-get install` for **system-level APT dependencies** before launching `app.py`.
+- **Purpose of each package in `packages.txt`:**
+  - `libgl1` — Provides the OpenGL shared library (`libGL.so.1`) required by OpenCV (`cv2`).
+  - `libglib2.0-0` — Provides GLib runtime libraries (`libglib-2.0.so.0` / `libgthread-2.0.so.0`) needed for OpenCV image processing on headless Linux servers.
 
 > [!NOTE]
 > **GitHub File Size Tip:** `models/best_aerial_classifier.h5` (`203.53 MB`) exceeds GitHub's `100 MB` file limit. Use **Git LFS** for the full `ResNet50` file, or deploy `models/mobilenetv2_best.h5` (`22.43 MB`) + `models/best_yolov8_detector.pt` (`6.23 MB`) directly for Streamlit Cloud.
@@ -285,8 +294,9 @@ Open your browser at `http://localhost:8501`.
 
 **Venkata Sai Ravish Punati**  
 - **GitHub:** [@pvsairavish](https://github.com/pvsairavish)  
-- **Repository:** [Aerial-Object-Classification-Detection](https://github.com/pvsairavish/Aerial-Object-Classification-Detection.git)  
+- **Repository:** [Aerial-Object-Classification-Detection](https://github.com/pvsairavish/Aerial-Object-Classification-Detection)  
 - **Email:** punatiravish@gmail.com  
+- **Live App:** [https://aerial-object-classification-detection-tctbw8zktzrdq64tkhsm8r.streamlit.app/](https://aerial-object-classification-detection-tctbw8zktzrdq64tkhsm8r.streamlit.app/)
 
 ---
 
